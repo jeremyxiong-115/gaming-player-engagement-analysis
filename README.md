@@ -340,3 +340,349 @@ gaming-player-engagement-analysis/
 - 当前结果反映的是变量之间的关联，不能证明因果关系。
 - 优先触达玩家的筛选阈值是人为设定的业务规则，需要通过实验进一步验证。
 - 部分变量的分布较为均衡，该数据集可能具有模拟数据特征，因此结论还需要结合真实业务数据进行验证。
+---
+
+# English Version
+
+# Online Gaming Player Engagement Analysis
+
+## Project Overview
+
+This project analyzes an online gaming behavior dataset containing 40,034 player records. Excel, Python, SQL Server, and Tableau were used to examine player engagement, purchasing behavior, and player segmentation.
+
+The main objectives of this project were to:
+
+- Identify the key behavioral indicators associated with player engagement
+- Compare gaming behavior and purchase rates across engagement levels
+- Segment players based on their behavior
+- Identify highly engaged players who have not yet made a purchase
+- Provide recommendations for engagement growth, payment conversion, and core-player retention
+
+## Project Links
+
+- [View the Tableau Public Dashboard](https://public.tableau.com/app/profile/jeremy.xio/viz/gaming_player_engagement_dashboard/PlayerEngagementDashboard)
+- [Dataset Source: Predict Online Gaming Behavior Dataset](https://www.kaggle.com/datasets/rabieelkharoua/predict-online-gaming-behavior-dataset)
+
+## Tools Used
+
+- Excel
+- Python
+  - Pandas
+  - NumPy
+  - Matplotlib
+- SQL Server
+- Tableau Public
+- Jupyter Notebook
+
+## Dataset Overview
+
+The dataset contains:
+
+- 40,034 players
+- 13 original variables
+- 4 additional analytical variables created in Python
+
+The original variables include:
+
+- Player ID
+- Age
+- Gender
+- Location
+- Game Genre
+- Play Time Hours
+- In Game Purchases
+- Game Difficulty
+- Sessions Per Week
+- Avg Session Duration Minutes
+- Player Level
+- Achievements Unlocked
+- Engagement Level
+
+The additional variables created in Python include:
+
+- Age Group
+- Purchase Status
+- Session Frequency Group
+- Player Segment
+
+## Project Workflow
+
+### 1. Excel Data Validation and Initial Analysis
+
+Excel was used to complete the following tasks:
+
+- Create a data dictionary
+- Check for missing values
+- Check for duplicate records
+- Validate numerical ranges
+- Review categorical variable distributions
+- Perform initial analysis with pivot tables
+- Compare core behavioral indicators across engagement levels
+
+Initial data-validation results:
+
+- No missing values were found
+- No duplicate records were found
+- Player ages ranged from 15 to 49
+- The overall purchase rate was approximately 20.09%
+
+### 2. Python Data Preparation and Player Segmentation
+
+Python was used to complete the following tasks:
+
+- Validate data types and data quality
+- Create age groups
+- Classify purchase status
+- Create session-frequency groups
+- Set the engagement-level order
+- Build operational player segments
+- Perform cross-tabulation analysis
+- Visualize behavioral indicators
+- Export an analysis-ready dataset
+
+Players were divided into four segments:
+
+- Medium Engagement Player
+- Low Engagement Player
+- High Engagement Non-Payer
+- High Engagement Payer
+
+The segmentation results were:
+
+| Player Segment | Player Count | Share |
+|---|---:|---:|
+| Medium Engagement Player | 19,374 | 48.39% |
+| Low Engagement Player | 10,324 | 25.79% |
+| High Engagement Non-Payer | 8,202 | 20.49% |
+| High Engagement Payer | 2,134 | 5.33% |
+
+### 3. SQL Business Analysis
+
+SQL Server was used to complete the following tasks:
+
+- Summarize overall player metrics
+- Compare player behavior across engagement levels
+- Analyze the size and share of each player segment
+- Profile high-engagement non-payers
+- Analyze game genre distribution within the target segment
+- Identify priority target players
+- Calculate the share of the priority target group
+
+The main SQL methods used included:
+
+- `GROUP BY`
+- `CASE WHEN`
+- Aggregate functions
+- Subqueries
+- Common Table Expressions
+- Window functions
+- Percentage calculations
+- Conditional filtering and sorting
+
+### 4. Tableau Dashboard
+
+The final Tableau Dashboard includes:
+
+- Total Players
+- Purchase Rate
+- Priority Target Players
+- Average Sessions by Engagement
+- Average Session Duration by Engagement
+- Player Segment Distribution
+- Purchase Rate by Engagement
+- Genre Distribution of High Engagement Non-Payers
+
+## Key Findings
+
+### 1. Player engagement is mainly associated with session frequency and session duration
+
+Average weekly sessions by engagement level:
+
+| Engagement Level | Average Sessions per Week |
+|---|---:|
+| Low | 4.53 |
+| Medium | 9.55 |
+| High | 14.25 |
+
+Average session duration by engagement level:
+
+| Engagement Level | Average Session Duration |
+|---|---:|
+| Low | 66.88 minutes |
+| Medium | 89.86 minutes |
+| High | 131.92 minutes |
+
+Highly engaged players not only play more frequently, but also spend substantially more time in each session. Therefore, weekly session frequency and average session duration are important indicators for distinguishing player engagement.
+
+### 2. High engagement does not necessarily mean high payment
+
+Purchase rates across engagement levels were:
+
+| Engagement Level | Purchase Rate |
+|---|---:|
+| Low | 19.73% |
+| Medium | 19.98% |
+| High | 20.65% |
+
+All three groups had purchase rates close to 20%, and the differences were small. This suggests that a highly engaged player is not necessarily a paying player. Engagement growth and payment conversion should therefore be treated as separate operational goals.
+
+### 3. High-engagement non-payers are the main potential conversion segment
+
+There were 8,202 high-engagement non-payers. They represented 20.49% of all players and approximately 79.4% of all highly engaged players.
+
+On average, this group had:
+
+- 14.28 sessions per week
+- 132.09 minutes per session
+- An average player level of 50.69
+- An average of 25.04 achievements unlocked
+
+These players already invested substantial time in the game but had not yet made a purchase, making them an important conversion opportunity.
+
+### 4. Medium-engagement players are the largest development segment
+
+There were 19,374 medium-engagement players, representing 48.39% of all players.
+
+This group already had a moderate level of activity, but its session frequency and session duration were still lower than those of highly engaged players. This segment is therefore suitable for further development through missions, rewards, and content guidance.
+
+### 5. Low-engagement players are the main engagement-growth segment
+
+There were 10,324 low-engagement players, representing 25.79% of all players.
+
+This group averaged 4.53 sessions per week and 66.88 minutes per session, which was substantially lower than the other player segments.
+
+Low-engagement players should therefore be the main target for comeback campaigns, consecutive login rewards, and low-barrier missions.
+
+### 6. Game genre is not a strong conversion indicator
+
+The distribution of high-engagement non-payers across game genres was:
+
+| Game Genre | Player Count |
+|---|---:|
+| Strategy | 1,660 |
+| Action | 1,658 |
+| Sports | 1,658 |
+| Simulation | 1,648 |
+| RPG | 1,578 |
+
+The player counts were very similar across genres, suggesting that game genre is not a strong factor for distinguishing high-engagement non-payers.
+
+Conversion campaigns should therefore not rely mainly on game genre. Behavioral indicators should be prioritized instead.
+
+### 7. A priority target group of 1,586 players was identified
+
+The priority target group was defined using the following business rules:
+
+```text
+Player Segment = High Engagement Non-Payer
+Sessions Per Week >= 14
+Avg Session Duration Minutes >= 120
+Player Level >= 50
+```
+
+The final results were:
+
+- Priority target players: 1,586
+- Share of all high-engagement non-payers: 19.34%
+
+These players showed high session frequency, long session duration, and relatively high player levels. They can be used as the first target group for testing first-purchase campaigns and personalized offers.
+
+These thresholds were manually defined business rules rather than proven optimal cutoffs. Their effectiveness should therefore be validated through A/B testing.
+
+## Business Recommendations
+
+### Low-Engagement Players
+
+Recommended strategies:
+
+- Comeback rewards
+- Consecutive login rewards
+- Low-barrier missions
+- First-completion rewards
+- Short mission chains
+
+The goal is to reduce the effort required to return to the game and improve short-term activity.
+
+### Medium-Engagement Players
+
+Recommended strategies:
+
+- Weekly cumulative missions
+- Staged rewards
+- Consecutive activity rewards
+- Content recommendations
+- Progression guidance
+
+The goal is to increase session frequency and session duration and move these players toward high engagement.
+
+### High-Engagement Non-Payers
+
+Recommended tests:
+
+- Low-entry first-purchase bundles
+- Limited cosmetic items
+- Personalized discounts
+- Exclusive rewards for highly active players
+- Limited-time purchase campaigns
+
+The 1,586 priority target players can be used as the initial audience for A/B testing. Different campaigns can then be compared based on purchase conversion rates.
+
+### High-Engagement Payers
+
+Recommended strategies:
+
+- Exclusive rewards
+- Rare content
+- Membership benefits
+- Early access
+- High-value events
+
+The goal is to improve long-term retention among core paying players and reduce the risk of churn.
+
+## Overall Conclusion
+
+This project found that player engagement is mainly distinguished by weekly session frequency and average session duration. Age, game genre, game difficulty, and purchase status provided relatively limited separation.
+
+The recommended operational strategy is to:
+
+- Improve engagement among low-engagement players
+- Develop medium-engagement players toward high engagement
+- Convert high-engagement non-payers into paying players
+- Retain high-engagement payers
+
+## Project Structure
+
+```text
+gaming-player-engagement-analysis/
+│
+├── gaming_player_engagement_analysis.ipynb
+├── gaming_player_engagement_analysis.sql
+├── gaming_player_engagement_dashboard.twbx
+├── online_gaming_behavior_dataset.csv
+├── online_gaming_behavior_analysis_ready.csv
+├── online_gaming_behavior_dataset_analysis.xlsx
+├── online_gaming_behavior_dataset_data_dictionary.xlsx
+├── python_stage_key_findings.xlsx
+└── README.md
+```
+
+## File Descriptions
+
+| File | Description |
+|---|---|
+| gaming_player_engagement_analysis.ipynb | Python data preparation, player segmentation, analysis, and visualization |
+| gaming_player_engagement_analysis.sql | SQL business analysis and priority target-player selection |
+| gaming_player_engagement_dashboard.twbx | Packaged Tableau workbook |
+| online_gaming_behavior_dataset.csv | Original dataset |
+| online_gaming_behavior_analysis_ready.csv | Analysis-ready dataset created in Python |
+| online_gaming_behavior_dataset_analysis.xlsx | Excel data validation and pivot-table analysis |
+| online_gaming_behavior_dataset_data_dictionary.xlsx | Data dictionary |
+| python_stage_key_findings.xlsx | Summary of key findings from the Python stage |
+
+## Limitations
+
+- The dataset does not include date variables, so retention, churn, and player lifecycle trends could not be analyzed.
+- `In Game Purchases` only indicates whether a player made a purchase and does not include purchase amounts.
+- The results show associations rather than causal relationships.
+- The priority target thresholds were manually defined business rules and require experimental validation.
+- Some variables were distributed very evenly, which may indicate that the dataset has simulated characteristics. The findings should therefore be validated with real operational data.
